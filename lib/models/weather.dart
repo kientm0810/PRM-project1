@@ -8,6 +8,7 @@ class Weather {
   final String description;
   final String icon;
   final double windSpeed;
+  final double rainChance;
 
   Weather({
     required this.dateTime,
@@ -19,11 +20,12 @@ class Weather {
     required this.description,
     required this.icon,
     required this.windSpeed,
+    required this.rainChance,
   });
 
   factory Weather.fromJson(Map<String, dynamic> json) {
     return Weather(
-      dateTime: DateTime.parse(json["dt_txt"]),
+      dateTime: DateTime.fromMillisecondsSinceEpoch(json["dt"] * 1000),
       cityName: json["name"],
       temp: json["main"]["temp"].toDouble(),
       tempMin: json["main"]["temp_min"].toDouble(),
@@ -32,8 +34,10 @@ class Weather {
       description: json["weather"][0]["description"],
       icon: json["weather"][0]["icon"],
       windSpeed: json["wind"]["speed"].toDouble(),
+      rainChance: 0,
     );
   }
+
   factory Weather.fromJsonForecast(Map<String, dynamic> json, String cityName) {
     return Weather(
       dateTime: DateTime.parse(json["dt_txt"]),
@@ -45,6 +49,7 @@ class Weather {
       icon: json["weather"][0]["icon"],
       humidity: json["main"]["humidity"],
       windSpeed: json["wind"]["speed"].toDouble(),
+      rainChance: (json["pop"] ?? 0).toDouble(),
     );
   }
 }
